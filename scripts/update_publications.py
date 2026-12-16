@@ -12,6 +12,7 @@ in the library (from the ADS metrics API), for the chart on the publications pag
 and _data/ads_metrics.yml with the library's h-index, which counts preprint citations.
 
 Per-paper notes (e.g. "Submitted to ApJ") live in _data/publication_notes.yml,
+and extra links (e.g. a data catalog) in _data/publication_links.yml, both
 keyed by bibcode or arXiv id, so they survive regeneration.
 """
 import json
@@ -110,8 +111,23 @@ def load_notes():
     return notes
 
 
+def load_links():
+    """{key: {label: url}} from _data/publication_links.yml."""
+    p = ROOT / "_data" / "publication_links.yml"
+    links, key = {}, None
+    if p.exists():
+        for line in p.read_text().splitlines():
+            if m := re.match(r'^"?([^":#\s]+)"?\s*:\s*$', line):
+                key = m.group(1)
+                links[key] = {}
+            elif (m := re.match(r'^\s+"?([^":#]+?)"?\s*:\s*"(.*)"\s*$', line)) and key:
+                links[key][m.group(1)] = m.group(2)
+    return links
+
+
 def build(docs):
     notes = load_notes()
+    extra_links = load_links()
     merged = {}
     for d in docs:
         if d.get("doctype") not in RANK:  # skip software, abstracts, etc.
@@ -168,6 +184,7 @@ def build(docs):
             "arxiv": f"https://arxiv.org/abs/{aid}" if aid else None,
             "doi": (f"https://doi.org/{d['doi'][0]}"
                     if d.get("doi") and d["doctype"] != "eprint" else None),
+            "links": extra_links.get(d["bibcode"]) or extra_links.get(aid or "") or None,
         })
     entries.sort(key=lambda e: e["date"], reverse=True)
     return entries
@@ -178,11 +195,11 @@ def to_yaml(entries):
     for e in entries:
         out.append("- title: " + json.dumps(e["title"], ensure_ascii=False))
         for k in ["authors", "venue", "year", "date", "first_author", "conference", "citations",
-                  "ads", "arxiv", "doi"]:
+                  "ads", "arxiv", "doi", "links"]:
             v = e[k]
             if v is None:
                 continue
-            out.append(f"  {k}: " + (json.dumps(v, ensure_ascii=False) if isinstance(v, str)
+            out.append(f"  {k}: " + (json.dumps(v, ensure_ascii=False) if isinstance(v, (str, dict))
                                      else str(v).lower() if isinstance(v, bool) else str(v)))
     return "\n".join(out) + "\n"
 

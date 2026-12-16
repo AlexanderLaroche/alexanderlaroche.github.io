@@ -77,8 +77,10 @@ def venue(p):
 
 def entry(n, p):
     link = p.get("doi") or p.get("arxiv") or p["ads"]
-    return (rf"\pub{{{n}}}{{{authors(p)} ({p['year']})}}{{{tex(p['title'])}}}"
-            rf"{{\href{{{link}}}{{{tex(venue(p))}}}}}")
+    where = rf"\href{{{link}}}{{{tex(venue(p))}}}"
+    # extra links from _data/publication_links.yml, e.g. a data catalog
+    where += "".join(rf", \href{{{url}}}{{{tex(label)}}}" for label, url in (p.get("links") or {}).items())
+    return rf"\pub{{{n}}}{{{authors(p)} ({p['year']})}}{{{tex(p['title'])}}}{{{where}}}"
 
 
 def h_index(pubs):
