@@ -32,16 +32,6 @@
   ads: "https://ui.adsabs.harvard.edu/abs/2026ApJS..286...13V/abstract"
   arxiv: "https://arxiv.org/abs/2605.31290"
   doi: "https://doi.org/10.3847/1538-4365/ae8d04"
-- title: "Revealing Optically Hidden Companions to Intermediate-Mass Stripped Stars with Radial Velocities"
-  authors: "**A. Laroche**, M. R. Drout, Y. Götberg, B. Ludwig, D. Wei, P. Senchyna, M. Renzo, D. Dutta, A. J. G. O'Grady, M. Pritzkuleit"
-  venue: "Submitted to ApJ"
-  year: 2026
-  date: "2026-09"
-  first_author: true
-  conference: false
-  citations: 5
-  ads: "https://ui.adsabs.harvard.edu/abs/2026arXiv260930384L/abstract"
-  arxiv: "https://arxiv.org/abs/2609.30384"
 - title: "Unresolved Binary Systems in the Rubin Era I: An Autoencoder Framework for Binary Identification Applied to 47 Tucanae"
   authors: "T. Géron, **A. Laroche**, J. S. Speagle, M. R. Drout"
   venue: "arXiv preprint"
@@ -52,6 +42,16 @@
   citations: 0
   ads: "https://ui.adsabs.harvard.edu/abs/2026arXiv260905616G/abstract"
   arxiv: "https://arxiv.org/abs/2609.05616"
+- title: "Revealing Optically Hidden Companions to Intermediate-Mass Stripped Stars with Radial Velocities"
+  authors: "**A. Laroche**, M. R. Drout, Y. Götberg, B. Ludwig, D. Wei, P. Senchyna, M. Renzo, D. Dutta, A. J. G. O'Grady, M. Pritzkuleit"
+  venue: "Submitted to ApJ"
+  year: 2026
+  date: "2026-09"
+  first_author: true
+  conference: false
+  citations: 5
+  ads: "https://ui.adsabs.harvard.edu/abs/2026arXiv260930384L/abstract"
+  arxiv: "https://arxiv.org/abs/2609.30384"
 - title: "The Stripped-star Ultraviolet Magellanic Cloud Survey (SUMS): The Ultraviolet Photometric Catalog and Stripped-star Candidate Selection"
   authors: "B. Ludwig, M. R. Drout, Y. Götberg, D. Lang, **A. Laroche**"
   venue: "ApJ 999, 73"
