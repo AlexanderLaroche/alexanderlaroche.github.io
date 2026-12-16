@@ -6,5 +6,6 @@
     {% if include.pub.ads %}<a href="{{ include.pub.ads }}">ADS</a>{% endif %}
     {% if include.pub.arxiv %}<a href="{{ include.pub.arxiv }}">arXiv</a>{% endif %}
     {% if include.pub.doi %}<a href="{{ include.pub.doi }}">Journal</a>{% endif %}
+    {% for l in include.pub.links %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% endfor %}
   </span>
 </li>

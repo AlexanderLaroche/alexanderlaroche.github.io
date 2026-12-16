@@ -1,0 +1,4 @@
+# Extra links shown after a paper's ADS, arXiv and Journal links, on the website and the CV.
+# Keyed by ADS bibcode or arXiv id; each line under a key is `Label: "url"`.
+"2612.24882":
+  Catalog: "https://doi.org/10.5281/zenodo.25023736"
