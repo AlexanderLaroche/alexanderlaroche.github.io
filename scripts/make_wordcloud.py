@@ -29,7 +29,7 @@ EXTRA_STOPWORDS = {
     "making", "provide", "provides", "suggest", "suggests", "demonstrate",
     "approach", "method", "methods", "model", "models", "data", "set",
     "number", "large", "small", "high", "low", "range", "known", "e", "g",
-    "et", "al", "us", "will", "via", "order", "given", "per", "less", "much",
+    "et", "al", "us", "will", "enough", "contain", "code", "via", "order", "given", "per", "less", "much",
     "even", "still", "yet", "thereby", "remain", "remains", "require",
     "requires", "previously", "recently", "particular", "different",
     "aim", "refers", "relying", "comprise", "apply", "implemented",
@@ -76,6 +76,8 @@ def fetch_text(ids):
         parts.append(entry.find("a:title", ns).text)
         parts.append(entry.find("a:summary", ns).text)
     text = " ".join(parts)
+    # drop URLs and DOIs for code and data, so "github" and "https" stay out
+    text = re.sub(r"(https?://|doi:)\S+", " ", text)
     # strip LaTeX markup such as $\textit{Gaia}$ and [$\alpha$/M]
     text = re.sub(r"\\[a-zA-Z]+", " ", text)
     text = re.sub(r"[${}\[\]_^]", " ", text)
