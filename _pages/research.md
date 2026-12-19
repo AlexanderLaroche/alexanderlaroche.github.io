@@ -24,7 +24,7 @@ I am primarily interested in binary interaction: how the exchange of mass, energ
 </div>
 
 <div class="project">
-<img class="project__img" src="/images/research/xp_svae.png" alt="Architecture of the scatter variational auto-encoder: an encoder maps an XP spectrum to a latent space, from which one decoder reconstructs the spectrum and another estimates its scatter">
+<img class="project__img" src="/images/research/xpob3_sky.png" alt="All-sky map in Galactic coordinates of the one million OB-type stars in the XPOB3 catalog, concentrated along the Galactic plane">
 <div class="project__text" markdown="1">
 ### Gaia XP spectra and Galactic OB stars
 
