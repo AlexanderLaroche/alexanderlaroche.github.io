@@ -1,0 +1,6 @@
+---
+layout: null
+sitemap: false
+---
+Sitemap: {{ "sitemap.xml" | absolute_url }}
+Sitemap: https://alexanderlaroche.github.io/gaia-dr4-tracker/sitemap.xml
